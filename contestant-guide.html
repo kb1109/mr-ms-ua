@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How to Add Contestants & Upload Photos - Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #718096;
+      }
+      @bottom-left {
+        content: "University of the Assumption • Contestant Management Guide";
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #718096;
+      }
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.6;
+      color: #1A202C;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Colors */
+    :root {
+      --navy-dark: #071936;
+      --navy-primary: #0B2A5B;
+      --gold: #D4A62A;
+      --gold-bright: #F2B93B;
+      --gold-light: #FDF6E2;
+      --bg-subtle: #F7FAFC;
+      --border-color: #E2E8F0;
+      --text-muted: #718096;
+    }
+
+    h1, h2, h3 {
+      color: var(--navy-dark);
+      font-family: 'Georgia', serif;
+      margin-top: 0;
+    }
+
+    .header-box {
+      border: 2px solid var(--gold);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 100%);
+      padding: 16pt 18pt;
+      border-radius: 8pt;
+      text-align: center;
+      margin-bottom: 18pt;
+    }
+
+    .seal-wrap {
+      margin-bottom: 8pt;
+    }
+
+    .institution {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 1.5pt;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      margin-bottom: 4pt;
+    }
+
+    .title {
+      font-size: 18pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 4pt;
+    }
+
+    .subtitle {
+      font-size: 11pt;
+      color: var(--gold);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-left: 4pt solid var(--navy-primary);
+      border-radius: 4pt;
+      padding: 10pt 14pt;
+      margin-bottom: 12pt;
+      box-shadow: 0 1pt 3pt rgba(0,0,0,0.04);
+      page-break-inside: avoid;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6pt;
+    }
+
+    .step-num {
+      background: var(--navy-primary);
+      color: var(--gold-bright);
+      width: 22pt;
+      height: 22pt;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 10pt;
+      margin-right: 8pt;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 12pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8pt 0;
+      font-size: 9pt;
+    }
+
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border-color);
+      padding: 5pt 8pt;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 8.5pt;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    .callout {
+      background-color: var(--gold-light);
+      border-left: 3pt solid var(--gold);
+      padding: 8pt 12pt;
+      border-radius: 0 4pt 4pt 0;
+      margin: 12pt 0;
+      font-size: 9.5pt;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2pt 6pt;
+      border-radius: 3pt;
+      font-size: 8pt;
+      font-weight: 700;
+      background: var(--navy-primary);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-box">
+    <div class="institution">University of the Assumption</div>
+    <div class="title">MR. AND MRS. UA 2026</div>
+    <div class="subtitle">Administrator Guide: Adding Contestants & Portrait Photos</div>
+  </div>
+
+  <p>
+    This quick reference guide explains how the Pageant Organizing Committee Administrator can register official candidates, upload portrait photos, and manage contestant profiles directly through the Administrator Console.
+  </p>
+
+  <!-- STEP 1 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">1</div>
+      <div class="step-title">Launch the App & Log In as Administrator</div>
+    </div>
+    <p>
+      Double-click <strong><code>Mr-and-Mrs-UA-2026.exe</code></strong> (or the Desktop shortcut <strong>Mr and Mrs UA 2026</strong>). Click <strong>ADMIN / JUDGE LOGIN</strong> on the upper right corner and sign in with:
+    </p>
+    <ul>
+      <li><strong>Username:</strong> <code>admin</code></li>
+      <li><strong>Default Password:</strong> <code>AdminPass123!</code></li>
+    </ul>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">2</div>
+      <div class="step-title">Navigate to Contestant Management</div>
+    </div>
+    <p>
+      Once inside the Administrator Console, locate the tab navigation bar at the top of the dashboard and click:
+    </p>
+    <p style="text-align: center; margin: 6pt 0;">
+      <span class="badge" style="font-size: 10pt; padding: 4pt 12pt; background: var(--gold); color: var(--navy-dark);">
+        👥 Contestant Management
+      </span>
+    </p>
+    <p>
+      Next, click the gold button labeled <strong>＋ Register Candidate</strong>.
+    </p>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">3</div>
+      <div class="step-title">Fill in Candidate Details & Upload Photo</div>
+    </div>
+    <p>
+      The <strong>"Register New Contestant"</strong> modal dialog will open. Enter the required information:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 28%;">Form Field</th>
+          <th>Description & Recommendations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Category</strong></td>
+          <td>Select <strong>Mr. UA 2026</strong> or <strong>Mrs. UA 2026</strong> from the dropdown menu.</td>
+        </tr>
+        <tr>
+          <td><strong>Candidate Number</strong></td>
+          <td>Enter their official candidate sequence number (e.g., <code>1</code>, <code>2</code>, <code>3</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>Full Name</strong></td>
+          <td>Enter the contestant's complete formal name (e.g., <em>Juan Dela Cruz</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>College Department</strong></td>
+          <td>Enter the student's college or academic division (e.g., <em>College of Computing Studies</em>).</td>
+        </tr>
+        <tr>
+          <td><strong>Portrait Photo</strong></td>
+          <td>
+            Click <strong>Choose File / Browse</strong> and select their photo from your computer.<br>
+            • <em>Supported Formats:</em> <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code><br>
+            • <em>Max File Size:</em> <code>5 MB</code><br>
+            • <em>Ideal Ratio:</em> Vertical portrait (3:4 or 4:5 ratio) for the sharpest presentation.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Short Biography</strong></td>
+          <td>Enter their personal advocacy, motto, or extracurricular achievements.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card">
+    <div class="step-header">
+      <div class="step-num">4</div>
+      <div class="step-title">Save & Verify Instant Synchronization</div>
+    </div>
+    <p>
+      Click <strong>Save Candidate</strong>. The system automatically executes the following actions:
+    </p>
+    <ul>
+      <li>Uploads and stores the image securely under <code>/mr-mrs-ua/uploads/</code> with a unique filename.</li>
+      <li>Stores the profile record inside the database with automatic index assignment.</li>
+      <li><strong>Immediate Live Updates:</strong>
+        <ul>
+          <li>The contestant card and picture appear immediately on the public <strong>Homepage (index.html)</strong>.</li>
+          <li>The candidate is added to the <strong>Judge Scoring Console</strong> for real-time ballot entry.</li>
+          <li>The candidate is linked to the <strong>Tabulator Live Matrix</strong> and rankings tables.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <strong>💡 Pro-Tips for the Organizing Committee:</strong><br>
+    • <strong>Updating / Changing Photos:</strong> You can click the <strong>Edit</strong> button next to any candidate in the Contestant Management table at any time to replace their photo or correct typos.<br>
+    • <strong>Default Placeholder:</strong> If an official photoshoot picture is not yet available, you can still register the candidate without uploading a photo; the system automatically displays an elegant university silhouette placeholder until the official portrait is uploaded.
+  </div>
+
+</body>
+</html>

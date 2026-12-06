@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mr. and Mrs. UA 2026 - Technical Report & Operational Manual</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #718096;
+      }
+      @bottom-left {
+        content: "University of the Assumption • Mr. and Mrs. UA 2026 Technical Report";
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 8pt;
+        color: #718096;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.55;
+      color: #1A202C;
+      background-color: #FFFFFF;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Print Break Utilities */
+    .page-break {
+      page-break-after: always;
+    }
+    .avoid-break {
+      page-break-inside: avoid;
+    }
+
+    /* Colors */
+    :root {
+      --navy-dark: #071936;
+      --navy-primary: #0B2A5B;
+      --navy-surface: #143D7A;
+      --gold: #D4A62A;
+      --gold-bright: #F2B93B;
+      --gold-light: #FDF6E2;
+      --bg-subtle: #F7FAFC;
+      --border-color: #E2E8F0;
+      --text-muted: #718096;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: var(--navy-dark);
+      font-family: 'Georgia', 'Playfair Display', serif;
+      margin-top: 0;
+    }
+    h1 { font-size: 22pt; line-height: 1.2; }
+    h2 { font-size: 14pt; border-bottom: 1.5pt solid var(--gold); padding-bottom: 4pt; margin-top: 14pt; margin-bottom: 8pt; }
+    h3 { font-size: 11pt; color: var(--navy-primary); margin-top: 10pt; margin-bottom: 4pt; }
+    h4 { font-size: 9.5pt; margin-top: 8pt; margin-bottom: 3pt; }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 6pt;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      height: 100%;
+      min-height: 250mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      padding: 30mm 15mm 20mm;
+      page-break-after: always;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FC 100%);
+      border: 3pt double var(--gold);
+      border-radius: 8pt;
+    }
+    .cover-seal {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 15pt;
+    }
+    .cover-institution {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 2pt;
+      color: var(--navy-primary);
+      text-transform: uppercase;
+      margin-bottom: 6pt;
+    }
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 6pt;
+      line-height: 1.2;
+    }
+    .cover-subtitle {
+      font-size: 13pt;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 1pt;
+      margin-bottom: 15pt;
+      text-transform: uppercase;
+    }
+    .cover-tagline {
+      font-style: italic;
+      color: var(--gold);
+      font-size: 11pt;
+      margin-bottom: 25pt;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--navy-dark);
+      color: var(--gold-bright);
+      padding: 4pt 12pt;
+      border-radius: 12pt;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 1pt;
+      text-transform: uppercase;
+      margin-bottom: 30pt;
+    }
+    .cover-metadata-table {
+      margin: 0 auto;
+      width: 85%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 8.5pt;
+    }
+    .cover-metadata-table td {
+      padding: 3pt 6pt;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .cover-metadata-table td:first-child {
+      font-weight: 700;
+      color: var(--navy-primary);
+      width: 35%;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6pt;
+      margin-bottom: 10pt;
+      font-size: 8.5pt;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border-color);
+      padding: 4pt 6pt;
+      text-align: left;
+    }
+    table.data-table th {
+      background-color: var(--navy-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 8pt;
+      letter-spacing: 0.5pt;
+      text-transform: uppercase;
+    }
+    table.data-table tr:nth-child(even) {
+      background-color: var(--bg-subtle);
+    }
+
+    /* Callout & Cards */
+    .callout {
+      background-color: var(--bg-subtle);
+      border-left: 3pt solid var(--navy-primary);
+      padding: 6pt 10pt;
+      margin: 8pt 0;
+      border-radius: 0 4pt 4pt 0;
+      font-size: 9pt;
+    }
+    .callout-gold {
+      background-color: var(--gold-light);
+      border-left: 3pt solid var(--gold);
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--navy-dark);
+      margin-bottom: 2pt;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 1.5pt 5pt;
+      border-radius: 3pt;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .badge-navy { background: var(--navy-primary); color: #fff; }
+    .badge-gold { background: var(--gold-bright); color: var(--navy-dark); }
+    .badge-success { background: #28a745; color: #fff; }
+
+    /* Code Blocks */
+    pre, code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 8pt;
+    }
+    code {
+      background: #edf2f7;
+      padding: 1pt 3pt;
+      border-radius: 2pt;
+      color: #c53030;
+    }
+    pre {
+      background: var(--navy-dark);
+      color: #E2E8F0;
+      padding: 8pt 10pt;
+      border-radius: 4pt;
+      overflow-x: auto;
+      line-height: 1.4;
+      margin: 6pt 0;
+    }
+
+    /* Flowcharts / Diagrams */
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 8pt;
+    }
+    .flow-num {
+      background: var(--navy-primary);
+      color: var(--gold-bright);
+      width: 20pt;
+      height: 20pt;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 9pt;
+      flex-shrink: 0;
+      margin-right: 8pt;
+    }
+    .flow-text {
+      flex: 1;
+    }
+    .flow-title {
+      font-weight: 700;
+      color: var(--navy-dark);
+      font-size: 9.5pt;
+    }
+
+    /* Math Box */
+    .math-box {
+      background: #FFFFFF;
+      border: 1pt solid var(--gold);
+      border-radius: 4pt;
+      padding: 8pt 12pt;
+      margin: 8pt 0;
+      text-align: center;
+      font-family: 'Georgia', serif;
+      font-size: 10pt;
+      color: var(--navy-dark);
+      box-shadow: 0 1pt 3pt rgba(0,0,0,0.05);
+    }
+    .math-title {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5pt;
+      margin-bottom: 4pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================= -->
+  <!-- COVER PAGE                                                                -->
+  <!-- ========================================================================= -->
+  <div class="cover-page">
+    <div>
+      <svg class="cover-seal" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="#0B2A5B" stroke="#F2B93B" stroke-width="6" />
+        <circle cx="100" cy="100" r="82" fill="none" stroke="#F2B93B" stroke-width="2" stroke-dasharray="4,3" />
+        <polygon points="50,135 50,85 75,110 100,65 125,110 150,85 150,135" fill="#F2B93B" />
+        <rect x="50" y="140" width="100" height="10" rx="3" fill="#F2B93B" />
+        <circle cx="100" cy="55" r="5" fill="#F2B93B" />
+        <circle cx="50" cy="75" r="4" fill="#F2B93B" />
+        <circle cx="150" cy="75" r="4" fill="#F2B93B" />
+      </svg>
+      <div class="cover-institution">University of the Assumption</div>
+      <div class="cover-title">MR. AND MRS. UA 2026</div>
+      <div class="cover-subtitle">Real-Time Scoring and Tabulation System</div>
+      <div class="cover-tagline">“Elegance • Confidence • Excellence”</div>
+      <div class="cover-badge">Official Technical Specification & Operational Manual</div>
+    </div>
+
+    <div>
+      <table class="cover-metadata-table">
+        <tr>
+          <td>Document Version</td>
+          <td>1.0.0 (Production Release & Turnover Edition)</td>
+        </tr>
+        <tr>
+          <td>Target Platform</td>
+          <td>Windows Desktop Executable (.exe) & Local Network Web App</td>
+        </tr>
+        <tr>
+          <td>Primary Runtime</td>
+          <td>Node.js v24 + SQLite (better-sqlite3) + Electron Standalone Host</td>
+        </tr>
+        <tr>
+          <td>Real-Time Architecture</td>
+          <td>Server-Sent Events (SSE) Pub/Sub Event Hub</td>
+        </tr>
+        <tr>
+          <td>Security Framework</td>
+          <td>AES-256-GCM Encryption, SHA-256 Tamper Seals, RBAC, Helmet</td>
+        </tr>
+        <tr>
+          <td>Host Institution</td>
+          <td>University of the Assumption — Pageant Organizing Committee</td>
+        </tr>
+        <tr>
+          <td>Date of Release</td>
+          <td>November 2026</td>
+        </tr>
+      </table>
+    </div>
+
+    <div style="font-size: 8pt; color: var(--text-muted); padding-top: 10pt;">
+      Confidential Document — Prepared for the University Administration, Official Judges, and Board of Tabulators.
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- TABLE OF CONTENTS & EXECUTIVE SUMMARY                                     -->
+  <!-- ========================================================================= -->
+  <h2>1. Executive Summary</h2>
+  <p>
+    The <strong>Mr. and Mrs. UA 2026 Real-Time Scoring and Tabulation System</strong> is an enterprise-grade, mission-critical digital platform engineered specifically for the annual university pageant of the <strong>University of the Assumption</strong>. Traditional paper-based pageant tabulation is vulnerable to mathematical human errors, tabulation delays, compromised judge confidentiality, and logistical bottlenecks. This platform replaces all physical tally sheets with a centralized, cryptographically tamper-sealed, and automated real-time tabulation architecture.
+  </p>
+  <p>
+    The system offers dedicated, role-tailored consoles for <strong>Administrators</strong>, <strong>Judges</strong>, and <strong>Tabulators</strong>, combined with a synchronized public results portal. The entire application is packaged as a <strong>standalone Windows desktop executable (<code>Mr-and-Mrs-UA-2026.exe</code> / <code>app.exe</code>)</strong> that launches instantaneously with zero cloud dependencies, complete offline survivability, and strict adherence to Windows Defender Application Control (WDAC) and Smart App Control policies.
+  </p>
+
+  <div class="callout callout-gold avoid-break">
+    <div class="callout-title">Core Operational Objectives Delivered</div>
+    <ul style="margin: 0; padding-left: 14pt;">
+      <li><strong>Immediate Scoring Propagation:</strong> Server-Sent Events (SSE) push verified scores to the tabulator matrix in sub-second latency.</li>
+      <li><strong>Guaranteed Confidentiality:</strong> Judges can never view peers' scores; judge remarks are encrypted at rest with <code>AES-256-GCM</code>.</li>
+      <li><strong>Immutable Auditability:</strong> Every score record and exported sheet is sealed with a <code>SHA-256</code> cryptographic hash.</li>
+      <li><strong>Zero Formula Errors:</strong> Automated two-stage weighted tabulation and deterministic criterion-priority tie-breaking.</li>
+      <li><strong>Turnover-Ready:</strong> Pre-configured with a clean production state, 100% criteria validation, and single-click administrative setup.</li>
+    </ul>
+  </div>
+
+  <h2>2. System Architecture & How It Works</h2>
+  <p>
+    The application follows an asynchronous, event-driven client-server architecture built upon a local embedded stack, ensuring that the system functions flawlessly in high-stakes auditorium environments with or without active Internet access.
+  </p>
+
+  <div class="avoid-break">
+    <h3>2.1 Component Block Architecture</h3>
+    <pre>
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                       STANDALONE DESKTOP HOST                                │
+│           (Mr-and-Mrs-UA-2026.exe / app.exe - Electron Runtime)             │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │ Native Frameless Window (1366x868) • Navy (#0B2A5B) & Gold Theme   │   │
+│   │ Embedded Chromium Browser Process • Zero External Browser Tabs      │   │
+│   └──────────────────────────────────┬──────────────────────────────────┘   │
+└──────────────────────────────────────┼──────────────────────────────────────┘
+                                       │ HTTP / EventSource
+                                       ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          LOCAL NODE.JS BACKEND                              │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │ Express HTTP REST API Router • Role-Based Access Control (RBAC)     │   │
+│   │ Rate Limiting • Session Lockout Handler • Input Validation Engine    │   │
+│   └───────────────────┬─────────────────────────────┬───────────────────┘   │
+│                       │                             │                       │
+│                       ▼                             ▼                       │
+│   ┌───────────────────────────────┐   ┌─────────────────────────────────┐   │
+│   │   REAL-TIME SSE BROADCASTER   │   │     TABULATION & CRYPTO ENGINE  │   │
+│   │  Pub/Sub EventSource Hub      │   │  Two-Stage Weighted Aggregates  │   │
+│   │  Heartbeat & Auto-Reconnect   │   │  AES-256-GCM & SHA-256 Hashes   │   │
+│   └───────────────┬───────────────┘   └────────────────┬────────────────┘   │
+└───────────────────┼────────────────────────────────────┼────────────────────┘
+                    │                                    │
+                    ▼                                    ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         PERSISTENCE & STORAGE LAYER                         │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │ SQLite (better-sqlite3) with Write-Ahead Logging (WAL) Mode         │   │
+│   │ Foreign Key Enforcement • Atomic Transactions • Point-in-Time Vacuum│   │
+│   │ Storage: /mr-mrs-ua/backend/database/pageant.sqlite                 │   │
+│   └─────────────────────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────────────────────┘
+    </pre>
+  </div>
+
+  <div class="avoid-break">
+    <h3>2.2 Relational Database Schema & Data Dictionary</h3>
+    <p>
+      The persistence layer is implemented in SQLite using <code>better-sqlite3</code> in WAL (Write-Ahead Logging) mode, providing non-blocking concurrent reads and serialized ACID-compliant writes. The relational structure consists of 11 normalized tables:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Table Name</th>
+          <th>Primary Key</th>
+          <th>Foreign Keys & Constraints</th>
+          <th>Purpose & Functional Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>users</code></td>
+          <td><code>id</code></td>
+          <td><code>UNIQUE(username)</code></td>
+          <td>User credentials, bcrypt password hashes, account lockout counters, and RBAC roles (admin, judge, tabulator).</td>
+        </tr>
+        <tr>
+          <td><code>judges</code></td>
+          <td><code>id</code></td>
+          <td><code>user_id REFERENCES users(id)</code></td>
+          <td>Professional profiles, formal titles, and biographies for official judges.</td>
+        </tr>
+        <tr>
+          <td><code>categories</code></td>
+          <td><code>id</code></td>
+          <td><code>UNIQUE(code)</code></td>
+          <td>Pageant divisions: <code>MR_UA</code> (Mr. UA 2026) and <code>MRS_UA</code> (Mrs. UA 2026).</td>
+        </tr>
+        <tr>
+          <td><code>judge_category_assignments</code></td>
+          <td><code>id</code></td>
+          <td><code>judge_id, category_id</code></td>
+          <td>Defines which judges are authorized to evaluate specific pageant categories.</td>
+        </tr>
+        <tr>
+          <td><code>criteria</code></td>
+          <td><code>id</code></td>
+          <td><code>category_id REFERENCES categories(id)</code></td>
+          <td>Judging criteria, scoring ranges (min/max 70–100), and percentage weights (must total 100%).</td>
+        </tr>
+        <tr>
+          <td><code>contestants</code></td>
+          <td><code>id</code></td>
+          <td><code>UNIQUE(category_id, candidate_number)</code></td>
+          <td>Candidate numbers, names, departments, biographies, and portrait image URLs.</td>
+        </tr>
+        <tr>
+          <td><code>scores</code></td>
+          <td><code>id</code></td>
+          <td><code>UNIQUE(judge_id, contestant_id, criterion_id)</code></td>
+          <td>Numerical scores, submission lock flags, AES-256 encrypted remarks, and SHA-256 record hashes.</td>
+        </tr>
+        <tr>
+          <td><code>results</code></td>
+          <td><code>id</code></td>
+          <td><code>category_id, contestant_id</code></td>
+          <td>Pre-computed aggregate scores, criterion breakdowns, computed ranks, and tie-break statuses.</td>
+        </tr>
+        <tr>
+          <td><code>pageant_status</code></td>
+          <td><code>category_id</code></td>
+          <td><code>1:1 with categories</code></td>
+          <td>Tabulation verification flags (<code>is_verified</code>) and publication locks (<code>is_finalized</code>).</td>
+        </tr>
+        <tr>
+          <td><code>audit_logs</code></td>
+          <td><code>id</code></td>
+          <td><code>user_id REFERENCES users(id)</code></td>
+          <td>Immutable audit trail recording action codes, usernames, client IP addresses, and timestamps.</td>
+        </tr>
+        <tr>
+          <td><code>settings</code></td>
+          <td><code>id</code></td>
+          <td><code>UNIQUE(setting_key)</code></td>
+          <td>Global system configuration parameters (pageant title, institution name, tie-break rules).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================================= -->
+  <!-- TABULATION MATHEMATICS & TIE-BREAKING                                     -->
+  <!-- ========================================================================= -->
+  <h2>3. Mathematical Model & Tabulation Engine</h2>
+  <p>
+    The tabulation engine eliminates arithmetic inconsistencies by executing a deterministic, multi-stage weighting algorithm directly on the server inside atomic database transactions.
+  </p>
+
+  <div class="avoid-break">
+    <h3>3.1 Stage 1: Individual Judge Weighted Total</h3>
+    <p>
+      For an assigned judge \(j\) evaluating contestant \(c\) against \(N\) distinct criteria within a category, each criterion \(k\) possesses an assigned raw score \(S_{j,c,k}\) and an authorized weight percentage \(W_k\). The judge's composite score \(T_{j,c}\) is calculated as:
+    </p>
+    <div class="math-box">
+      <div class="math-title">Formula 1: Judge Composite Weighted Score</div>
+      \[T_{j,c} = \sum_{k=1}^{N} \left( S_{j,c,k} \times \frac{W_k}{100} \right) \quad \text{where} \quad \sum_{k=1}^{N} W_k = 100.00\%\]
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h3>3.2 Stage 2: Final Contestant Aggregate Score</h3>
+    <p>
+      Once all \(M\) assigned judges for that category have submitted and locked their ballots, the final official score \(F_c\) for contestant \(c\) is computed as the unweighted arithmetic mean of all judges' composite scores:
+    </p>
+    <div class="math-box">
+      <div class="math-title">Formula 2: Final Contestant Aggregate Score</div>
+      \[F_c = \frac{1}{M} \sum_{j=1}^{M} T_{j,c} = \frac{1}{M} \sum_{j=1}^{M} \left[ \sum_{k=1}^{N} \left( S_{j,c,k} \times \frac{W_k}{100} \right) \right]\]
+    </div>
+  </div>
+
+  <div class="callout avoid-break">
+    <div class="callout-title">The "Incomplete Submission" Protection Rule</div>
+    <p style="margin-bottom: 0;">
+      A candidate is strictly flagged as <strong>Incomplete</strong> until every assigned judge has submitted a locked score across every official criterion. An incomplete candidate cannot be assigned an official rank, cannot be crowned, and cannot appear on the public results screen. This guarantees that partial scoring never skews competitive rankings.
+    </p>
+  </div>
+
+  <div class="avoid-break">
+    <h3>3.3 Deterministic Tie-Breaking Algorithm</h3>
+    <p>
+      In pageant scoring, exact mathematical ties occur when two contestants achieve identical aggregate scores \(F_{c_1} = F_{c_2}\). The system applies a multi-tier resolution hierarchy:
+    </p>
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-text">
+        <div class="flow-title">Tier 1: Criterion Weight Priority (Primary Automated Rule)</div>
+        <p>The candidate with the higher arithmetic mean in the <strong>highest-weighted criterion</strong> (Intelligence and Q&A at 30.0%) is automatically awarded the superior standing.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-text">
+        <div class="flow-title">Tier 2: Subsequent Descending Criteria Evaluation</div>
+        <p>If candidates remain tied in Tier 1, the system recursively evaluates the next highest-weighted criterion (Formal Wear at 25.0%, then Poise at 25.0%, etc.).</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-text">
+        <div class="flow-title">Tier 3: Shared Rank Representation</div>
+        <p>If all criteria averages are completely identical, the candidates officially share the rank (e.g., both receive <code>T-1</code>, and the subsequent candidate receives <code>Rank 3</code>).</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-text">
+        <div class="flow-title">Tier 4: Administrative Manual Resolution</div>
+        <p>The Administrator retains override authority in the Admin Console to break an insoluble tie with an official recorded reason, immediately logged to the immutable audit trail.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================================= -->
+  <!-- SECURITY, CRYPTOGRAPHY & COMPLIANCE                                       -->
+  <!-- ========================================================================= -->
+  <h2>4. Security, Cryptography & Compliance</h2>
+  <p>
+    The platform employs multi-layered defense-in-depth security principles to protect score integrity and guard against tampering:
+  </p>
+
+  <div class="avoid-break">
+    <h3>4.1 Role-Based Access Control (RBAC) Matrix</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Functional Capability</th>
+          <th style="text-align:center;">Public</th>
+          <th style="text-align:center;">Judge</th>
+          <th style="text-align:center;">Tabulator</th>
+          <th style="text-align:center;">Administrator</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>View Public Homepage & Contestant Bios</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>View Final Official Results (Post-Publication)</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Enter & Submit Confidential Category Scores</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+        </tr>
+        <tr>
+          <td>View Live Judge Submission Status Matrix</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Verify Category Tabulation Standings</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Download SHA-256 Sealed CSV / PDF Reports</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Configure Criteria & Percentage Weights (100%)</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Unlock Submitted Scores for Clerical Edits</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Finalize & Officially Publish Public Results</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+        <tr>
+          <td>Trigger AES-256-GCM Encrypted Backups & Audit Review</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">—</td>
+          <td style="text-align:center;">✓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="avoid-break">
+    <h3>4.2 Cryptographic Implementation Details</h3>
+    <ul>
+      <li><strong>AES-256-GCM Data at Rest Encryption:</strong> Confidential judge commentary and notes are encrypted before writing to disk using authenticated AES-256-GCM with a dynamic 16-byte initialization vector (IV) and 16-byte authentication tag.</li>
+      <li><strong>SHA-256 Digital Tamper Signatures:</strong> Every single score record receives a cryptographic checksum computed as:
+        <code>SHA256(judge_id + ":" + contestant_id + ":" + criterion_id + ":" + score + ":" + submitted_at)</code>.
+        The administrator can execute a live database scan at any time to verify that zero out-of-band record alterations have occurred.
+      </li>
+      <li><strong>Brute-Force & Account Lockout Defense:</strong> Failed login attempts are tracked per account. Five consecutive incorrect attempts immediately trigger a 15-minute lockout flag, recorded in the audit log.</li>
+      <li><strong>Point-in-Time Database Snapshots:</strong> Backups use SQLite's native <code>VACUUM INTO</code> API to snapshot the active database without pausing writes, followed by AES-256-GCM encryption saved into <code>/backups/</code>.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================================= -->
+  <!-- OPERATIONAL GUIDE: HOW TO USE THE SYSTEM                                  -->
+  <!-- ========================================================================= -->
+  <h2>5. Operational Manual: How to Use the System</h2>
+  <p>
+    This operational guide details the complete end-to-end workflow from system startup to final awards presentation.
+  </p>
+
+  <div class="avoid-break">
+    <h3>5.1 Launching the Desktop Application</h3>
+    <p>
+      The platform runs locally without requiring command prompts or external browser tabs. To launch:
+    </p>
+    <div class="flow-step">
+      <div class="flow-num">A</div>
+      <div class="flow-text">
+        <div class="flow-title">Windows Desktop Shortcut</div>
+        <p>Double-click the <strong>Mr and Mrs UA 2026</strong> icon located on your Windows Desktop.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">B</div>
+      <div class="flow-text">
+        <div class="flow-title">Direct Folder Executable</div>
+        <p>Alternatively, open <code>E:\New folder\</code> and double-click <strong><code>Mr-and-Mrs-UA-2026.exe</code></strong> or <strong><code>app.exe</code></strong>.</p>
+      </div>
+    </div>
+    <div class="callout avoid-break">
+      <strong>Under the Hood:</strong> The executable automatically verifies that the background tabulation engine is running on port 3000, starts it silently if needed, and opens a dedicated 1366×868 desktop window styled in the university's navy and gold aesthetic.
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h3>5.2 Step-by-Step Administrator Workflow</h3>
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-text">
+        <div class="flow-title">Login & Credential Security</div>
+        <p>Navigate to the Login Portal and sign in with default credentials (<code>admin</code> / <code>AdminPass123!</code>). Navigate to <strong>User Accounts & Roles</strong> and update the password immediately.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-text">
+        <div class="flow-title">Review & Adjust Scoring Criteria</div>
+        <p>Select the <strong>Criteria & Weights</strong> tab. Review the default criteria for Mr. UA and Mrs. UA. Edit weights if desired. <em>Validation rule:</em> The system strictly prevents saving any category whose total weight does not equal exactly 100.0%.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-text">
+        <div class="flow-title">Register Official Contestants</div>
+        <p>Select the <strong>Contestant Management</strong> tab and click <strong>＋ Register Candidate</strong>. Assign the candidate number, select category (Mr. UA / Mrs. UA), input the student's name, college department, biography, and upload their portrait photo.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-text">
+        <div class="flow-title">Create Official Judge & Tabulator Accounts</div>
+        <p>In <strong>User Accounts & Roles</strong>, click <strong>＋ Create New User</strong>. Create accounts for your judges and tabulators. In the <strong>Judge Category Assignments</strong> panel, specify which judges evaluate Mr. UA, Mrs. UA, or both.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-text">
+        <div class="flow-title">Live Score Unlock (Clerical Correction Protocol)</div>
+        <p>If a judge submits a ballot with an accidental clerical error, the administrator can view the <strong>Live Submission Matrix</strong> on the Overview tab and click <strong>Unlock</strong> for that specific contestant. This re-enables the judge's scoring slider while logging the unlock action to the audit trail.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-text">
+        <div class="flow-title">Official Finalization & Publication</div>
+        <p>Once the Board of Tabulators marks a category as <em>Verified</em>, the Administrator clicks <strong>Finalize & Publish Official Results</strong>. This irreversibly locks scoring and publishes the winners to the public screen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================================= -->
+  <!-- JUDGE & TABULATOR WORKFLOWS                                               -->
+  <!-- ========================================================================= -->
+  <div class="avoid-break">
+    <h3>5.3 Judge Scoring Workflow</h3>
+    <p>
+      Judges access the confidential scoring interface via desktop or tablet devices connected to the local network:
+    </p>
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-text">
+        <div class="flow-title">Select Contestant</div>
+        <p>Click on the contestant's chip in the horizontal selector strip. The candidate's portrait, department, and number appear on the banner.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-text">
+        <div class="flow-title">Adjust Calibrated Sliders</div>
+        <p>Adjust the scoring sliders (calibrated between 70.0 and 100.0 points). The interface displays the live criterion weight percentage and the exact weighted score contributions.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-text">
+        <div class="flow-title">Optional Confidential Remarks</div>
+        <p>Enter any qualitative critique in the remarks box. These comments are encrypted with AES-256-GCM and never revealed publicly.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-text">
+        <div class="flow-title">Review Modal & Submission Lock</div>
+        <p>Click <strong>Review & Submit Official Score</strong>. A verification modal displays the full breakdown. Upon confirming, the ballot is digitally sealed, locked, and marked with a green checkmark.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h3>5.4 Tabulator Console Workflow</h3>
+    <p>
+      The Tabulator Console is the operational nerve center of the pageant night:
+    </p>
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-text">
+        <div class="flow-title">Real-Time Submission Matrix</div>
+        <p>The tabulator observes a live grid of <code>Judges × Contestants</code>. As each judge submits, the corresponding cell transitions from <em>⏳ Pending</em> to <em>✓ Submitted</em> without requiring manual browser refreshes.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-text">
+        <div class="flow-title">Automatic Rank Generation & Tie Highlighting</div>
+        <p>The table displays real-time calculated aggregate scores. Completed candidates are automatically ordered by rank. In the event of a tie, badges highlight <code>T-1 (Tied)</code> with full breakdown visibility.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-text">
+        <div class="flow-title">Verification & Cryptographic Export</div>
+        <p>When all cells are complete, the tabulator clicks <strong>Mark Tabulation Verified</strong>. The tabulator can then click <strong>Download Official CSV Report</strong> (stamped with a SHA-256 seal) or <strong>Print Official Tabulation Sheet</strong> for signature by the Board of Judges.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="avoid-break">
+    <h3>5.5 Public Results Presentation</h3>
+    <p>
+      The public results screen (<code>/pages/results.html</code>) is designed for projection onto auditorium screens or audience mobile browsing:
+    </p>
+    <ul>
+      <li><strong>Prior to Finalization:</strong> Displays a dignified notice: <em>“Official Announcement Pending: Official results will be announced after verification and finalization by the Board of Tabulators and Administration.”</em></li>
+      <li><strong>Post-Finalization:</strong> Reveals the official winner card highlighted in royal gold with a crown icon, followed by the ranked standing of all finalists.</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ========================================================================= -->
+  <!-- TROUBLESHOOTING & DISASTER RECOVERY                                       -->
+  <!-- ========================================================================= -->
+  <h2>6. Troubleshooting, Maintenance & Disaster Recovery</h2>
+
+  <div class="avoid-break">
+    <h3>6.1 Diagnostic & Quick-Fix Reference</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Symptom / Scenario</th>
+          <th>Underlying Root Cause</th>
+          <th>Resolution Procedure</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Port 3000 Conflict / Server Not Starting</td>
+          <td>A dangling Node.js process is occupying port 3000.</td>
+          <td>Double-click <strong><code>Stop-Desktop-App.bat</code></strong> in <code>E:\New folder\</code>, wait 2 seconds, then re-launch <code>Mr-and-Mrs-UA-2026.exe</code>.</td>
+        </tr>
+        <tr>
+          <td>Judge Account Locked Out</td>
+          <td>5 consecutive failed password attempts triggered security lockout.</td>
+          <td>Administrator logs in, navigates to <strong>User Accounts & Roles</strong>, and clicks <strong>Unlock Account</strong> next to the judge's record.</td>
+        </tr>
+        <tr>
+          <td>Judge Made Clerical Mistake on Submitted Score</td>
+          <td>Score record is cryptographically locked after submission.</td>
+          <td>Administrator navigates to <strong>Overview</strong> matrix, finds the specific judge/candidate intersection, and clicks <strong>Unlock</strong>.</td>
+        </tr>
+        <tr>
+          <td>Need Clean System Reset for New Event Rehearsal</td>
+          <td>Existing rehearsal data needs to be cleared for actual pageant night.</td>
+          <td>Open terminal and execute <code>npm run turnover</code>. This resets contestants and scores to zero while preserving the administrator account and criteria.</td>
+        </tr>
+        <tr>
+          <td>Auditorium Power Failure / Unexpected Shutdown</td>
+          <td>Machine powered off mid-event.</td>
+          <td>SQLite Write-Ahead Logging (WAL) automatically recovers on restart. Relaunch the desktop app; all previously locked scores remain intact and verified.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="avoid-break">
+    <h3>6.2 Disaster Recovery & Database Restoration</h3>
+    <p>
+      Backups generated via the Admin Console are encrypted with AES-256-GCM and stored in <code>/mr-mrs-ua/backups/</code> with the naming pattern <code>pageant_backup_YYYY-MM-DDTHH-mm-ss.enc</code>. To restore a backup in a disaster scenario:
+    </p>
+    <pre>
+# 1. Stop the active server process
+E:\New folder\Stop-Desktop-App.bat
+
+# 2. Decrypt the latest .enc snapshot using the recovery utility
+node -e "
+  const { decryptBuffer } = require('./mr-mrs-ua/backend/services/crypto');
+  const fs = require('fs');
+  const encrypted = fs.readFileSync('./mr-mrs-ua/backups/pageant_backup_LATEST.enc');
+  const decrypted = decryptBuffer(encrypted);
+  fs.writeFileSync('./mr-mrs-ua/backend/database/pageant.sqlite', decrypted);
+  console.log('Database successfully restored from encrypted snapshot!');
+"
+
+# 3. Relaunch the desktop application
+E:\New folder\Mr-and-Mrs-UA-2026.exe
+    </pre>
+  </div>
+
+  <div class="avoid-break" style="margin-top: 15pt; border-top: 1.5pt solid var(--gold); padding-top: 8pt; text-align: center; font-size: 8pt; color: var(--text-muted);">
+    <strong>University of the Assumption — Mr. and Mrs. UA 2026 Real-Time Scoring and Tabulation System</strong><br>
+    Engineered with Excellence, Elegance, and Cryptographic Confidence.
+  </div>
+
+</body>
+</html>

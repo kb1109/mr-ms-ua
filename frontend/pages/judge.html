@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Judge Scoring Console | Mr. & Ms. UA 2027</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0B2A5B">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- Topbar -->
+  <header class="dashboard-topbar">
+    <div style="display:flex; align-items:center; gap:1.25rem;">
+      <a href="/" class="brand-wrapper">
+        <img src="/assets/logo.svg" alt="University of the Assumption Seal" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-institution">UNIVERSITY OF THE ASSUMPTION</span>
+          <span class="brand-title">OFFICIAL JUDGE SCORING CONSOLE</span>
+        </div>
+      </a>
+      <span class="badge badge-gold" style="font-size:0.75rem;">Per-Segment Confidential Scoring</span>
+    </div>
+
+    <div class="dashboard-user-info" id="current-user-display"></div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-main container" id="judge-main-area">
+
+    <!-- Category Tabs -->
+    <div class="tab-nav" id="category-tabs" style="margin-bottom: 1.25rem;"></div>
+
+    <!-- Segment Selector Strip -->
+    <div style="margin-bottom: 0.5rem; font-size: 0.82rem; font-weight: 700; color: var(--color-navy-dark); text-transform: uppercase; letter-spacing: 0.5px;">
+      Step 1 — Select Judging Segment:
+    </div>
+    <div class="segment-selector-strip" id="segment-selector-strip"></div>
+
+    <!-- Active Segment Information Banner -->
+    <div id="active-segment-banner" class="panel" style="margin-bottom: 1.25rem; background: linear-gradient(135deg, #0A2147 0%, #143B7A 100%); color: #fff; border: 1px solid var(--color-gold);">
+      <div class="panel-body" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding:1rem 1.5rem;">
+        <div>
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px; color:var(--color-gold); font-weight:700;">Active Judging Segment</div>
+          <h2 id="active-segment-name" style="color:#fff; font-size:1.3rem; margin:0.15rem 0;">Segment</h2>
+          <div id="active-segment-desc" style="font-size:0.85rem; color:#D1DEEE;"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span id="active-segment-weight" class="badge badge-gold" style="font-size:0.85rem; padding:0.35rem 0.85rem;">0% of Overall</span>
+          <span id="active-segment-progress" class="badge badge-success" style="font-size:0.8rem; padding:0.35rem 0.85rem;">0 / 0 Candidates</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contestants Horizontal Chip Selector -->
+    <div style="margin-bottom: 0.5rem; font-size: 0.82rem; font-weight: 700; color: var(--color-navy-dark); text-transform: uppercase; letter-spacing: 0.5px;">
+      Step 2 — Select Contestant to Score for This Segment:
+    </div>
+    <div class="contestant-selector-strip" id="contestant-chips-strip"></div>
+
+    <!-- Selected Candidate Information Banner -->
+    <div class="panel" style="margin-bottom: 1.5rem; border-left: 5px solid var(--color-gold);">
+      <div class="panel-body" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1.25rem 1.5rem;">
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <img id="current-candidate-img" src="/assets/placeholder-contestant.jpg" alt="Candidate"
+               style="width: 68px; height: 68px; border-radius: var(--radius-sm); object-fit: cover; border: 2px solid var(--color-gold);" />
+          <div>
+            <h2 id="current-candidate-title" style="font-size: 1.35rem; color: var(--color-navy-dark); margin-bottom: 0.25rem;">Candidate</h2>
+            <div id="current-candidate-dept" style="font-size: 0.9rem; color: var(--color-text-muted);">College Department</div>
+          </div>
+        </div>
+
+        <!-- Locked Status Banner -->
+        <div id="locked-status-banner" style="display: none; align-items: center; gap: 0.5rem; background: #E8F5E9; border: 1px solid var(--color-success); color: var(--color-success); padding: 0.65rem 1.2rem; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem;">
+          <span>🔒</span>
+          <span>Segment Scores Submitted & Locked (Tamper-Sealed)</span>
+        </div>
+
+        <!-- Closed Segment Banner -->
+        <div id="closed-segment-banner" style="display: none; align-items: center; gap: 0.5rem; background: #FFEBEE; border: 1px solid var(--color-danger); color: var(--color-danger); padding: 0.65rem 1.2rem; border-radius: var(--radius-full); font-weight: 700; font-size: 0.85rem;">
+          <span>⛔</span>
+          <span>This segment is currently closed by the Administrator</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring Cards Form Area -->
+    <div id="criteria-form-container"></div>
+
+    <!-- Confidential Judge Remarks / Notes -->
+    <div class="panel" style="margin-top: 1.5rem;">
+      <div class="panel-header">
+        <h3 style="font-size: 1rem;">Confidential Judge Remarks for This Segment</h3>
+        <span class="badge badge-navy" style="font-size: 0.72rem; background: #0B2A5B; color: #F2B93B;">AES-256-GCM Encrypted at Rest</span>
+      </div>
+      <div class="panel-body">
+        <textarea id="judge-notes-input" rows="2" style="width: 100%; padding: 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 0.9rem;" placeholder="Enter any personal feedback, remarks, or notes regarding this candidate's performance in this segment..."></textarea>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Submit & Total Score Bar -->
+    <div class="judge-submit-bar">
+      <div>
+        <div style="font-size: 0.8rem; color: #D1DEEE; text-transform: uppercase; letter-spacing: 1px;">Live Segment Score</div>
+        <div style="font-size: 2rem; font-weight: 800; color: var(--color-gold); line-height: 1.1;">
+          <span id="live-total-weighted">0.00</span> <span style="font-size: 1rem; color: #fff; font-weight: 400;">/ 100 pts</span>
+        </div>
+        <div id="live-overall-contribution" style="font-size: 0.78rem; color: #D1DEEE; margin-top: 0.2rem;"></div>
+      </div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+        <button id="next-pending-btn" class="btn btn-outline btn-sm" style="display:none;" onclick="jumpToNextPendingCandidate()">
+          Next Pending Candidate →
+        </button>
+        <button id="open-review-btn" class="btn btn-gold btn-lg" onclick="openReviewModal()">
+          Review & Submit Segment Scores
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: Score Review Summary -->
+  <div id="review-score-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Review Segment Score Submission</h3>
+        <button class="modal-close-btn" onclick="closeModal('review-score-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="review-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" onclick="closeModal('review-score-modal')">Modify Scores</button>
+        <button type="button" id="confirm-submit-btn" class="btn btn-gold">Confirm & Lock Segment Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/judge.js"></script>
+</body>
+</html>

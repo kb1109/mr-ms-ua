@@ -1,0 +1,21 @@
+{
+  "name": "Mr. & Ms. UA 2027 Real-Time Scoring and Tabulation System",
+  "short_name": "Mr & Ms UA 2027",
+  "description": "University of the Assumption Pageant Real-Time Scoring and Tabulation Platform",
+  "start_url": "/pages/index.html",
+  "display": "standalone",
+  "background_color": "#0B2A5B",
+  "theme_color": "#0B2A5B",
+  "icons": [
+    {
+      "src": "/assets/favicon.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "200x200",
+      "type": "image/svg+xml"
+    }
+  ]
+}

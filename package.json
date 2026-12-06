@@ -1,0 +1,38 @@
+{
+  "name": "mr-ms-ua-2027",
+  "version": "1.0.0",
+  "description": "Mr. & Ms. UA 2027 Real-Time Scoring and Tabulation System for University of the Assumption",
+  "main": "backend/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node backend/server.js",
+    "turnover": "node backend/database/turnover.js",
+    "reset": "node backend/database/turnover.js",
+    "seed": "node backend/database/seed.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "pageant",
+    "scoring",
+    "tabulation",
+    "realtime",
+    "university-of-the-assumption"
+  ],
+  "author": "University of the Assumption Pageant Tabulation Committee",
+  "license": "ISC",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "@vercel/blob": "^1.0.0",
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

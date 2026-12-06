@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr. & Ms. UA 2027 - Real-Time Scoring and Tabulation System | University of the Assumption</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0B2A5B">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Navy Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/" class="brand-wrapper">
+        <img src="/assets/logo.svg" alt="University of the Assumption Seal" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-institution">UNIVERSITY OF THE ASSUMPTION</span>
+          <span class="brand-title">MR. & MS. UA 2027</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About the System</a>
+        <a href="#scoring" class="nav-link">Scoring Process</a>
+        <a href="#contestants" class="nav-link">Contestants</a>
+        <a href="/pages/results.html" class="nav-link">Results</a>
+
+        <!-- Mobile Drawer Action Buttons (Visible ONLY in Mobile Drawer) -->
+        <div class="header-actions-mobile">
+          <a href="/pages/results.html" class="btn btn-gold btn-sm">VIEW RESULTS</a>
+          <a href="/pages/login.html" class="btn btn-outline btn-sm">ADMIN / JUDGE LOGIN</a>
+        </div>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="header-actions">
+        <a href="/pages/results.html" class="btn btn-gold">VIEW RESULTS</a>
+        <a href="/pages/login.html" class="btn btn-outline">ADMIN / JUDGE LOGIN</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="nav-toggle-btn" aria-label="Toggle Navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Banner with Stage Light & Sash Ambiance -->
+  <section id="home" class="hero-section">
+    <div class="container" style="position: relative; z-index: 2;">
+      <!-- Crown Icon in Gold -->
+      <svg class="hero-crown-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z" />
+      </svg>
+
+      <h1 class="hero-title">MR. & MS. UA 2027</h1>
+      <h2 class="hero-subtitle">Real-Time Scoring and Tabulation System</h2>
+      <p class="hero-desc">
+        Foundation Day Festivities • Coronation Night: January 21, 2027 at 6:00 PM • University of the Assumption Gymnasium
+      </p>
+
+      <div class="hero-buttons">
+        <a href="/pages/results.html" class="btn btn-gold btn-lg">View Live Standings</a>
+        <a href="/pages/login.html" class="btn btn-outline btn-lg">Official Login Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gold/Navy Wave Divider under Hero -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C150,90 400,100 600,40 C800,-20 1050,80 1200,20 L1200,120 L0,120 Z" fill="#F5F8FC"></path>
+    </svg>
+  </div>
+
+  <!-- PROGRAM HIGHLIGHTS (Exact Match to User Mockup) -->
+  <section id="about" style="padding: 4.5rem 0 3.5rem;">
+    <div class="container">
+      <div class="section-header-flourish">
+        <div class="section-title-wrap">
+          <span class="flourish-line"></span>
+          <h2 class="section-title">PROGRAM HIGHLIGHTS</h2>
+          <span class="flourish-line"></span>
+        </div>
+        <p class="section-subtitle">
+          Discover the features that make pageant scoring more organized, efficient, transparent, and reliable.
+        </p>
+      </div>
+
+      <!-- 3x2 Grid of Highlight Cards -->
+      <div class="highlights-grid">
+        <!-- 1. Real-Time Score Tabulation -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M7,7H9V9H7V7M7,11H9V13H7V11M7,15H9V17H7V15M17,17H11V15H17V17M17,13H11V11H17V13M17,9H11V7H17V9Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Real-Time Score Tabulation</h3>
+            <p>Automatically calculates and organizes judges' scores to help determine contestant rankings accurately.</p>
+          </div>
+        </div>
+
+        <!-- 2. Contestant Management -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 17V19H2V17S2 13 9 13 16 17 16 17M12.5 7.5A3.5 3.5 0 1 0 9 11A3.5 3.5 0 0 0 12.5 7.5M15.94 13A5.32 5.32 0 0 1 18 17V19H22V17S22 13.37 15.94 13M15 4A3.39 3.39 0 0 0 13.07 4.59A5 5 0 0 1 13.07 10.41A3.39 3.39 0 0 0 15 11A3.5 3.5 0 0 0 15 4Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Contestant Management</h3>
+            <p>Organizes contestant profiles, candidate numbers, categories, and department information.</p>
+          </div>
+        </div>
+
+        <!-- 3. Digital Score Submission -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3M12 3C12.55 3 13 3.45 13 4S12.55 5 12 5 11 4.55 11 4 11.45 3 12 3M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Digital Score Submission</h3>
+            <p>Allows authorized judges to submit scores for each official judging criterion securely and seamlessly.</p>
+          </div>
+        </div>
+
+        <!-- 4. Live Rankings and Results -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2C17.1 2 16 2.6 15 3.5C14 2.6 12.9 2 12 2S10 2.6 9 3.5C8 2.6 6.9 2 6 2C3.8 2 2 3.8 2 6C2 8.6 4.3 11.2 8.1 14.7L12 18.2L15.9 14.7C19.7 11.2 22 8.6 22 6C22 3.8 20.2 2 18 2M12 21.5L4 14C1.5 11.5 0 9 0 6C0 2.7 2.7 0 6 0C7.7 0 9.3.8 10.4 2.1C11.5.8 13.1 0 14.8 0C18.1 0 20.8 2.7 20.8 6C20.8 9 19.3 11.5 16.8 14L12 21.5Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Live Rankings and Results</h3>
+            <p>Displays contestant standings and final winners based on submitted scores and approved pageant rules.</p>
+          </div>
+        </div>
+
+        <!-- 5. Secure User Access -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L3 5V11C3 16.55 6.84 21.74 12 23C17.16 21.74 21 16.55 21 11V5L12 1M10 16.5L6 12.5L7.41 11.09L10 13.67L16.59 7.09L18 8.5L10 16.5Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Secure User Access</h3>
+            <p>Provides role-based access for administrators, tabulators, and judges with end-to-end audit tracking.</p>
+          </div>
+        </div>
+
+        <!-- 6. Reports and Records -->
+        <div class="highlight-card">
+          <div class="highlight-icon-circle">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 2H6C4.9 2 4 2.9 4 4V20C4 21.1 4.9 22 6 22H18C19.1 22 20 21.1 20 20V8L14 2M18 20H6V4H13V9H18V20M8 12V14H16V12H8M8 16V18H13V16H8Z"/>
+            </svg>
+          </div>
+          <div class="highlight-content">
+            <h3>Reports and Records</h3>
+            <p>Keeps organized score records and provides verifiable result summaries with cryptographic integrity seals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL CONTESTANTS SHOWCASE -->
+  <section id="contestants" style="padding: 3.5rem 0 4.5rem; background: var(--color-bg-subtle);">
+    <div class="container">
+      <div class="section-header-flourish">
+        <div class="section-title-wrap">
+          <span class="flourish-line"></span>
+          <h2 class="section-title">OFFICIAL CANDIDATES</h2>
+          <span class="flourish-line"></span>
+        </div>
+        <p class="section-subtitle">
+          Meet the exceptional ambassadors representing their respective departments and colleges in Mr. &amp; Ms. UA 2027.
+        </p>
+
+        <!-- Category Toggle Filter -->
+        <div style="display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.5rem;">
+          <button class="btn btn-gold btn-sm cat-filter-btn active" data-category="all">All Candidates</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" data-category="MR_UA">Mr. UA Candidates</button>
+          <button class="btn btn-outline btn-sm cat-filter-btn" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" data-category="MS_UA">Ms. UA Candidates</button>
+        </div>
+      </div>
+
+      <!-- Contestants Grid (Loaded Dynamically) -->
+      <div id="contestants-grid" class="contestants-grid">
+        <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">Loading candidates...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING PROCESS & CRITERIA EXPLANATION -->
+  <section id="scoring" style="padding: 4.5rem 0;">
+    <div class="container">
+      <div class="section-header-flourish">
+        <div class="section-title-wrap">
+          <span class="flourish-line"></span>
+          <h2 class="section-title">SCORING PROCESS & CRITERIA</h2>
+          <span class="flourish-line"></span>
+        </div>
+        <p class="section-subtitle">
+          Transparent, mathematical, and verified tabulation governed by strict academic and cultural standards.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <div class="panel" style="padding: 1.75rem;">
+          <h3 style="color: var(--color-navy-dark); margin-bottom: 0.75rem;">📐 Two-Stage Official Tabulation</h3>
+          <p style="font-size: 0.92rem; color: var(--color-text-muted);">
+            <strong>1. Preliminary Round (100%):</strong> Combines encoded Pre-Pageant manual scores (<strong>50%</strong>) and live Coronation Night segment scores (<strong>50%</strong>) to determine the <strong>Final Four</strong>.
+          </p>
+          <div style="background: #0A2147; color: var(--color-gold); padding: 0.85rem; border-radius: var(--radius-sm); font-family: monospace; font-size: 0.9rem; margin-bottom: 0.85rem;">
+            Preliminary = Pre-Pageant (50%) + Coronation Night (50%)
+          </div>
+          <p style="font-size: 0.92rem; color: var(--color-text-muted);">
+            <strong>2. Final Four Q&amp;A (Reset to Zero):</strong> Top 4 finalists reset to <code>0</code> and are judged solely on Beauty (<strong>50%</strong>) + Wit (<strong>50%</strong>).
+          </p>
+          <div style="background: #0A2147; color: var(--color-gold); padding: 0.85rem; border-radius: var(--radius-sm); font-family: monospace; font-size: 0.9rem;">
+            Final Four = Beauty (50%) + Wit (50%)
+          </div>
+        </div>
+
+        <div class="panel" style="padding: 1.75rem;">
+          <h3 style="color: var(--color-navy-dark); margin-bottom: 0.75rem;">⚖️ Tie-Break & Integrity Rules</h3>
+          <ul style="font-size: 0.92rem; color: var(--color-text-muted); display: flex; flex-direction: column; gap: 0.65rem;">
+            <li>✓ <strong>Per-Segment Locking:</strong> Each segment is scored and cryptographically locked independently by the judges.</li>
+            <li>✓ <strong>Pre-Pageant Encoding:</strong> Manual pre-pageant sheets are encoded and locked prior to Coronation Night.</li>
+            <li>✓ <strong>Segment &amp; Criterion Tie-Break:</strong> Ties are resolved by comparing scores in the highest-weighted segment/criterion.</li>
+            <li>✓ <strong>SHA-256 Verification:</strong> Each score record and final certificate carries a tamper-evident SHA-256 signature.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Criteria Cards Loaded Dynamically -->
+      <div id="criteria-cards-wrap"></div>
+    </div>
+  </section>
+
+  <!-- Curved Gold Wave Divider above Footer -->
+  <div class="wave-divider invert">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C150,90 400,100 600,40 C800,-20 1050,80 1200,20 L1200,120 L0,120 Z" fill="#0A2147"></path>
+    </svg>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <strong>University of the Assumption</strong> &nbsp;|&nbsp; Mr. &amp; Ms. UA 2027 Real-Time Scoring and Tabulation System
+      </div>
+      <div class="footer-tagline">
+        Elegance · Confidence · Excellence
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

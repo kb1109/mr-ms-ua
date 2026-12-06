@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Results & Standings | Mr. & Ms. UA 2027</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0B2A5B">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Navy Header -->
+  <!-- Sticky Navy Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/" class="brand-wrapper">
+        <img src="/assets/logo.svg" alt="University of the Assumption Seal" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-institution">UNIVERSITY OF THE ASSUMPTION</span>
+          <span class="brand-title">MR. & MS. UA 2027</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="main-nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#about" class="nav-link">About the System</a>
+        <a href="/#scoring" class="nav-link">Scoring Process</a>
+        <a href="/#contestants" class="nav-link">Contestants</a>
+        <a href="/pages/results.html" class="nav-link active">Results</a>
+
+        <!-- Mobile Drawer Action Buttons -->
+        <div class="header-actions-mobile">
+          <a href="/" class="btn btn-outline btn-sm">VIEW HOMEPAGE</a>
+          <a href="/pages/login.html" class="btn btn-gold btn-sm">ADMIN / JUDGE LOGIN</a>
+        </div>
+      </nav>
+
+      <!-- Desktop Actions -->
+      <div class="header-actions">
+        <a href="/" class="btn btn-outline">VIEW HOMEPAGE</a>
+        <a href="/pages/login.html" class="btn btn-gold">ADMIN / JUDGE LOGIN</a>
+      </div>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button class="nav-toggle-btn" aria-label="Toggle Navigation">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Header for Results -->
+  <section class="hero-section" style="padding: 3rem 1.5rem 3.5rem;">
+    <div class="container">
+      <svg class="hero-crown-icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5M19 19C19 19.6 18.6 20 18 20H6C5.4 20 5 19.6 5 19V18H19V19Z" />
+      </svg>
+      <h1 class="hero-title" style="font-size: 2.25rem;">PAGEANT RESULTS & STANDINGS</h1>
+      <h2 class="hero-subtitle">Mr. &amp; Ms. UA 2027 Official Announcement</h2>
+
+      <!-- Staff Live Standings Toggle (Hidden for public, shown for logged in admin/tabulator) -->
+      <div id="staff-toggle-wrap" style="display: none; justify-content: center; align-items: center; gap: 0.75rem; margin-top: 1.5rem; background: rgba(0,0,0,0.3); padding: 0.65rem 1.25rem; border-radius: var(--radius-full); width: fit-content; margin-left: auto; margin-right: auto; border: 1px solid var(--color-gold);">
+        <span style="font-size: 0.85rem; color: #fff; font-weight: 600;">👑 Staff View:</span>
+        <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-size: 0.85rem; color: var(--color-gold);">
+          <input type="checkbox" id="staff-standings-toggle" style="accent-color: var(--color-gold); transform: scale(1.2);" />
+          Show Unofficial Live Standings
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave Divider -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C150,90 400,100 600,40 C800,-20 1050,80 1200,20 L1200,120 L0,120 Z" fill="#F5F8FC"></path>
+    </svg>
+  </div>
+
+  <!-- Main Results Content Area -->
+  <main class="container" style="padding: 2.5rem 1.5rem 5rem;">
+    <div id="results-content-area">
+      <div style="text-align: center; padding: 4rem;">
+        <div style="font-size: 2rem; margin-bottom: 1rem;">⏳</div>
+        <h3>Loading Official Results...</h3>
+      </div>
+    </div>
+  </main>
+
+  <!-- Curved Wave Divider above Footer -->
+  <div class="wave-divider invert">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C150,90 400,100 600,40 C800,-20 1050,80 1200,20 L1200,120 L0,120 Z" fill="#0A2147"></path>
+    </svg>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <strong>University of the Assumption</strong> &nbsp;|&nbsp; Mr. &amp; Ms. UA 2027 Real-Time Scoring and Tabulation System
+      </div>
+      <div class="footer-tagline">
+        Elegance · Confidence · Excellence
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/results.js"></script>
+</body>
+</html>

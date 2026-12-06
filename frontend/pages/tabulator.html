@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabulator Console | Mr. & Ms. UA 2027 Tabulation System</title>
+  <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0B2A5B">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- Topbar -->
+  <header class="dashboard-topbar">
+    <div style="display:flex; align-items:center; gap:1.25rem;">
+      <a href="/" class="brand-wrapper">
+        <img src="/assets/logo.svg" alt="University of the Assumption Seal" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-institution">UNIVERSITY OF THE ASSUMPTION</span>
+          <span class="brand-title">BOARD OF TABULATORS</span>
+        </div>
+      </a>
+      <div id="realtime-indicator"></div>
+    </div>
+
+    <div class="dashboard-user-info" id="current-user-display"></div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-main container">
+
+    <!-- Category Selector Tabs & Pre-Pageant Encoder Button -->
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom: 1.25rem;">
+      <div class="tab-nav" id="category-selector-tabs" style="margin-bottom: 0;"></div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-outline btn-sm" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" onclick="openPrePageantModal()">📝 Encode Pre-Pageant Scores</button>
+        <button class="btn btn-gold btn-sm" onclick="advanceTop4Finalists()">⭐ Select Top 4 Finalists</button>
+      </div>
+    </div>
+
+    <!-- Segment Scope Selector -->
+    <div class="segment-selector-strip" id="tabulator-segment-tabs"></div>
+
+    <!-- Verification & Action Controls Strip -->
+    <div class="panel" style="margin-bottom: 2rem; border-left: 5px solid var(--color-gold);" id="verification-controls-wrap">
+      <div style="padding: 1.5rem; text-align: center;">Loading status...</div>
+    </div>
+
+    <!-- Live Submission Monitor Grid -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 id="matrix-panel-title">Judge Submission Monitor</h2>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0;">
+            Live matrix tracking score completion across assigned judges and segments.
+          </p>
+        </div>
+        <button class="btn btn-outline btn-sm" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" onclick="refreshTabulation()">
+          🔄 Refresh
+        </button>
+      </div>
+      <div class="panel-body" style="padding: 0;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead id="matrix-table-head"></thead>
+            <tbody id="matrix-table-body">
+              <tr><td colspan="5" style="text-align: center; padding: 2rem;">Loading submission matrix...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Tabulation & Rankings -->
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2 id="rankings-panel-title">Calculated Standings & Rankings</h2>
+          <p id="rankings-formula-subtitle" style="font-size: 0.85rem; color: var(--color-text-muted); margin: 0;">
+            Formula: <code>Segment Score = Σ(Criterion × Weight%)</code> | <code>Overall = Σ(Segment Score × Segment Weight%)</code>
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-navy btn-sm" onclick="exportCsvReport()">📥 Export CSV (SHA-256)</button>
+          <button class="btn btn-outline btn-sm" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" onclick="openPrintableReport()">🖨️ Printable Sheet</button>
+        </div>
+      </div>
+      <div class="panel-body" style="padding: 0;">
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead id="rankings-table-head">
+              <tr>
+                <th style="width: 140px;">Rank</th>
+                <th>Candidate</th>
+                <th>Segment Breakdown</th>
+                <th>Judge Weighted Breakdown</th>
+                <th style="text-align: right;">Final Aggregate</th>
+                <th style="text-align: center;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="rankings-table-body">
+              <tr><td colspan="6" style="text-align: center; padding: 2rem;">Calculating rankings...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: Pre-Pageant Score Encoder -->
+  <div id="prepageant-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 960px;">
+      <div class="modal-header">
+        <h3>Pre-Pageant Score Encoder (50% of Preliminary Score)</h3>
+        <button class="modal-close-btn" onclick="closeModal('prepageant-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="tabulator-prepageant-body">
+        <div style="padding:2rem; text-align:center;">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Printable Official Sheet -->
+  <div id="printable-report-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 850px;">
+      <div class="modal-header">
+        <h3>Official Printable Tabulation Sheet</h3>
+        <button class="modal-close-btn" onclick="closeModal('printable-report-modal')">&times;</button>
+      </div>
+      <div class="modal-body" id="printable-report-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" style="color:var(--color-navy-dark); border-color:var(--color-navy-dark);" onclick="closeModal('printable-report-modal')">Close</button>
+        <button type="button" class="btn btn-gold" onclick="printReportDocument()">🖨️ Print Sheet / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/realtime.js"></script>
+  <script src="/js/prePageantEncoder.js"></script>
+  <script src="/js/tabulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.desktop-app-profile
+backups
+backend/.env
+backend/database/*.sqlite*
+*.ps1
+*.bat
+*.vbs
+*.lnk
+*.pdf
+*.exe
+test.js
+test-*.js
+generate-assets.js
+technical-report.html
+contestant-guide.html

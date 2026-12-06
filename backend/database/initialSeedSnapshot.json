@@ -1,0 +1,666 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password_hash": "$2b$12$TT0ijzaGIOOhxuPCaieJD.NKjpdSnWJ2KDfxwceUps4C8LrYSr0Ai",
+      "full_name": "Pageant Committee Administrator",
+      "role": "admin",
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "username": "Judge 1",
+      "password_hash": "$2b$12$hdTw50NzGu2K55390vwg8Oufe0Q2piTByQ3GWQLdqhdFYBLpavTCO",
+      "full_name": "Nycole",
+      "role": "judge",
+      "is_active": 0
+    },
+    {
+      "id": 3,
+      "username": "judge",
+      "password_hash": "$2b$12$YMp8qDFg.mtctL1okiImIu.1pNDzBglPdbNaCIy9UpKFshZd2uu/2",
+      "full_name": "Reinstar",
+      "role": "judge",
+      "is_active": 0
+    },
+    {
+      "id": 4,
+      "username": "judge 3",
+      "password_hash": "$2b$12$EFdPzKMPjlaRHihlzQzYWelMekMUp9MNHNtEHBC8osI/6Xqe1YbmG",
+      "full_name": "Kb",
+      "role": "judge",
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "username": "tabulator",
+      "password_hash": "$2b$12$8FbAxQIz5HwNdHuEouIuf.Sl3joR5/wIvtd4HPe3u9lTcaPBHHJ5.",
+      "full_name": "Tabulator",
+      "role": "tabulator",
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "username": "judge 1",
+      "password_hash": "$2b$12$g/YzM34N.NFuOtaJiuGzAOGxrlGsNqHdp56qyOR0nA5E5p58OTAAG",
+      "full_name": "Reinstern",
+      "role": "judge",
+      "is_active": 1
+    }
+  ],
+  "judges": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "title": "sasars",
+      "bio": "sasars"
+    },
+    {
+      "id": 2,
+      "user_id": 3,
+      "title": "asas",
+      "bio": "sasa"
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "title": "",
+      "bio": ""
+    },
+    {
+      "id": 4,
+      "user_id": 6,
+      "title": "wow",
+      "bio": "wow"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "code": "MR_UA",
+      "name": "Mr. UA 2027",
+      "description": "Search for the Ambassador of Elegance, Confidence, and Excellence",
+      "is_active": 1,
+      "display_order": 1
+    },
+    {
+      "id": 2,
+      "code": "MS_UA",
+      "name": "Ms. UA 2027",
+      "description": "Search for the Ambassadress of Elegance, Confidence, and Excellence",
+      "is_active": 1,
+      "display_order": 2
+    }
+  ],
+  "judge_category_assignments": [
+    {
+      "judge_id": 2,
+      "category_id": 1
+    },
+    {
+      "judge_id": 2,
+      "category_id": 2
+    },
+    {
+      "judge_id": 3,
+      "category_id": 1
+    },
+    {
+      "judge_id": 3,
+      "category_id": 2
+    },
+    {
+      "judge_id": 4,
+      "category_id": 1
+    },
+    {
+      "judge_id": 4,
+      "category_id": 2
+    },
+    {
+      "judge_id": 1,
+      "category_id": 1
+    },
+    {
+      "judge_id": 1,
+      "category_id": 2
+    }
+  ],
+  "segments": [
+    {
+      "id": 9,
+      "category_id": 1,
+      "name": "Closed Door Interview",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates depth of character, values, and communication.",
+      "weight_percent": 10,
+      "display_order": 1,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 10,
+      "category_id": 1,
+      "name": "Casual Wear",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates everyday style, confidence, and carriage.",
+      "weight_percent": 10,
+      "display_order": 2,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 11,
+      "category_id": 1,
+      "name": "Talent",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates artistry, skill, mastery, and stage appeal.",
+      "weight_percent": 10,
+      "display_order": 3,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 12,
+      "category_id": 1,
+      "name": "Beauty, Poise, and Overall Appearance (Pre-Pageant)",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates overall physical poise, grooming, and presence.",
+      "weight_percent": 15,
+      "display_order": 4,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 13,
+      "category_id": 1,
+      "name": "Decorum",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates discipline, punctuality, attitude, and conduct.",
+      "weight_percent": 5,
+      "display_order": 5,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 14,
+      "category_id": 1,
+      "name": "Summer Wear",
+      "description": "Coronation Night Segment (15%). Evaluates confidence, physique, styling, and stage projection in summer attire.",
+      "weight_percent": 15,
+      "display_order": 6,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 15,
+      "category_id": 1,
+      "name": "Formal Wear",
+      "description": "Coronation Night Segment (15%). Evaluates elegance, tailoring/fit, catwalk grace, and regal carriage.",
+      "weight_percent": 15,
+      "display_order": 7,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 16,
+      "category_id": 1,
+      "name": "Beauty, Poise, and Overall Appearance (Coronation)",
+      "description": "Coronation Night Segment (20%). Evaluates stage radiance, facial beauty/grooming, posture, and total presence.",
+      "weight_percent": 20,
+      "display_order": 8,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 17,
+      "category_id": 1,
+      "name": "Question and Answer (Final Four)",
+      "description": "Final Four Round — All scores reset to zero (0). Evaluates the Top 4 candidates exclusively on Beauty (50%) and Wit (50%).",
+      "weight_percent": 100,
+      "display_order": 9,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "final_four"
+    },
+    {
+      "id": 18,
+      "category_id": 2,
+      "name": "Closed Door Interview",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates depth of character, values, and communication.",
+      "weight_percent": 10,
+      "display_order": 1,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 19,
+      "category_id": 2,
+      "name": "Casual Wear",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates everyday style, confidence, and carriage.",
+      "weight_percent": 10,
+      "display_order": 2,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 20,
+      "category_id": 2,
+      "name": "Talent",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates artistry, skill, mastery, and stage appeal.",
+      "weight_percent": 10,
+      "display_order": 3,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 21,
+      "category_id": 2,
+      "name": "Beauty, Poise, and Overall Appearance (Pre-Pageant)",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates overall physical poise, grooming, and presence.",
+      "weight_percent": 15,
+      "display_order": 4,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 22,
+      "category_id": 2,
+      "name": "Decorum",
+      "description": "Pre-Pageant Segment (Encoded prior to Coronation Night). Evaluates discipline, punctuality, attitude, and conduct.",
+      "weight_percent": 5,
+      "display_order": 5,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "pre_pageant"
+    },
+    {
+      "id": 23,
+      "category_id": 2,
+      "name": "Summer Wear",
+      "description": "Coronation Night Segment (15%). Evaluates confidence, physique, styling, and stage projection in summer attire.",
+      "weight_percent": 15,
+      "display_order": 6,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 24,
+      "category_id": 2,
+      "name": "Formal Wear",
+      "description": "Coronation Night Segment (15%). Evaluates elegance, tailoring/fit, catwalk grace, and regal carriage.",
+      "weight_percent": 15,
+      "display_order": 7,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 25,
+      "category_id": 2,
+      "name": "Beauty, Poise, and Overall Appearance (Coronation)",
+      "description": "Coronation Night Segment (20%). Evaluates stage radiance, facial beauty/grooming, posture, and total presence.",
+      "weight_percent": 20,
+      "display_order": 8,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "coronation"
+    },
+    {
+      "id": 26,
+      "category_id": 2,
+      "name": "Question and Answer (Final Four)",
+      "description": "Final Four Round — All scores reset to zero (0). Evaluates the Top 4 candidates exclusively on Beauty (50%) and Wit (50%).",
+      "weight_percent": 100,
+      "display_order": 9,
+      "is_active": 1,
+      "is_open": 1,
+      "round_stage": "final_four"
+    }
+  ],
+  "criteria": [
+    {
+      "id": 9,
+      "category_id": 1,
+      "segment_id": 9,
+      "name": "Closed Door Interview",
+      "description": "Pre-pageant panel interview score (encoded from manual judging sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 10,
+      "category_id": 1,
+      "segment_id": 10,
+      "name": "Casual Wear",
+      "description": "Pre-pageant casual attire presentation and poise (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 11,
+      "category_id": 1,
+      "segment_id": 11,
+      "name": "Talent",
+      "description": "Pre-pageant talent showcase performance (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 12,
+      "category_id": 1,
+      "segment_id": 12,
+      "name": "Beauty, Poise, and Overall Appearance",
+      "description": "Pre-pageant beauty, poise, and overall visual presentation (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 13,
+      "category_id": 1,
+      "segment_id": 13,
+      "name": "Decorum",
+      "description": "Pre-pageant conduct, courtesy, and discipline throughout pageant activities.",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 14,
+      "category_id": 1,
+      "segment_id": 14,
+      "name": "Summer Wear",
+      "description": "Poise, styling, confidence, and stage presence in summer wear.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 15,
+      "category_id": 1,
+      "segment_id": 15,
+      "name": "Formal Wear",
+      "description": "Elegance of fit, styling, walk, and composure in formal attire.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 16,
+      "category_id": 1,
+      "segment_id": 16,
+      "name": "Beauty, Poise, and Overall Appearance",
+      "description": "Overall beauty, poise, confidence, and stage presence on Coronation Night.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 17,
+      "category_id": 1,
+      "segment_id": 17,
+      "name": "Beauty",
+      "description": "Poise, radiance, composure, and stage presence during the Final Q&A.",
+      "weight_percent": 50,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 18,
+      "category_id": 1,
+      "segment_id": 17,
+      "name": "Wit",
+      "description": "Intelligence, relevance, depth, clarity, and articulation of response.",
+      "weight_percent": 50,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 2
+    },
+    {
+      "id": 19,
+      "category_id": 2,
+      "segment_id": 18,
+      "name": "Closed Door Interview",
+      "description": "Pre-pageant panel interview score (encoded from manual judging sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 20,
+      "category_id": 2,
+      "segment_id": 19,
+      "name": "Casual Wear",
+      "description": "Pre-pageant casual attire presentation and poise (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 21,
+      "category_id": 2,
+      "segment_id": 20,
+      "name": "Talent",
+      "description": "Pre-pageant talent showcase performance (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 22,
+      "category_id": 2,
+      "segment_id": 21,
+      "name": "Beauty, Poise, and Overall Appearance",
+      "description": "Pre-pageant beauty, poise, and overall visual presentation (encoded from manual sheets).",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 23,
+      "category_id": 2,
+      "segment_id": 22,
+      "name": "Decorum",
+      "description": "Pre-pageant conduct, courtesy, and discipline throughout pageant activities.",
+      "weight_percent": 100,
+      "min_score": 0,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 24,
+      "category_id": 2,
+      "segment_id": 23,
+      "name": "Summer Wear",
+      "description": "Poise, styling, confidence, and stage presence in summer wear.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 25,
+      "category_id": 2,
+      "segment_id": 24,
+      "name": "Formal Wear",
+      "description": "Elegance of fit, styling, walk, and composure in formal attire.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 26,
+      "category_id": 2,
+      "segment_id": 25,
+      "name": "Beauty, Poise, and Overall Appearance",
+      "description": "Overall beauty, poise, confidence, and stage presence on Coronation Night.",
+      "weight_percent": 100,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 27,
+      "category_id": 2,
+      "segment_id": 26,
+      "name": "Beauty",
+      "description": "Poise, radiance, composure, and stage presence during the Final Q&A.",
+      "weight_percent": 50,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 1
+    },
+    {
+      "id": 28,
+      "category_id": 2,
+      "segment_id": 26,
+      "name": "Wit",
+      "description": "Intelligence, relevance, depth, clarity, and articulation of response.",
+      "weight_percent": 50,
+      "min_score": 70,
+      "max_score": 100,
+      "display_order": 2
+    }
+  ],
+  "contestants": [
+    {
+      "id": 1,
+      "category_id": 2,
+      "candidate_number": 1,
+      "full_name": "Eunice Ann Silvero",
+      "department": "College of Nursing and Pharmacy",
+      "photo_url": "/uploads/contestant-1794226250808-798859457.jpg",
+      "biography": "Ms. University of the Assumption 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 2,
+      "category_id": 1,
+      "candidate_number": 1,
+      "full_name": "Kurt Heinrich Del Pilar",
+      "department": "UA Senior High School",
+      "photo_url": "/uploads/contestant-1794226299969-800452620.jpg",
+      "biography": "Mr. University of the Assumption 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 3,
+      "category_id": 2,
+      "candidate_number": 2,
+      "full_name": "Maria Theresa Rolluqui",
+      "department": "UA Senior High Schoo",
+      "photo_url": "/uploads/contestant-1794226321573-293430125.jpg",
+      "biography": "Ms. UA Scientia 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 4,
+      "category_id": 1,
+      "candidate_number": 2,
+      "full_name": "Chris Jacinth Guanlao",
+      "department": "College of Nursing and Pharmacy",
+      "photo_url": "/uploads/contestant-1794226348921-890394138.jpg",
+      "biography": "Mr. UA Scientia 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 5,
+      "category_id": 2,
+      "candidate_number": 3,
+      "full_name": "Juliana Isabella Dizon",
+      "department": "UA Junior High School",
+      "photo_url": "/uploads/contestant-1794226379582-139369553.jpg",
+      "biography": "Ms. UA Virtus 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 6,
+      "category_id": 1,
+      "candidate_number": 3,
+      "full_name": "Kheinz Kerrelle Rivera",
+      "department": "Toursim Managemen",
+      "photo_url": "/uploads/contestant-1794226399146-661328722.jpg",
+      "biography": "Mr. UA Virtus 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 7,
+      "category_id": 2,
+      "candidate_number": 4,
+      "full_name": "Rio Graciane Pangan",
+      "department": "College of Accountancy",
+      "photo_url": "/uploads/contestant-1794226420147-445469495.jpg",
+      "biography": "Ms. UA Communitas 2026",
+      "is_finalist": 0
+    },
+    {
+      "id": 8,
+      "category_id": 1,
+      "candidate_number": 4,
+      "full_name": "Christian Paul Macaspac",
+      "department": "Hospitality Management",
+      "photo_url": "/uploads/contestant-1794226436375-660937243.jpg",
+      "biography": "Mr. UA Communitas 2026",
+      "is_finalist": 0
+    }
+  ],
+  "settings": [
+    {
+      "setting_key": "pageant_name",
+      "setting_value": "Mr. & Ms. UA 2027",
+      "description": "Official title of the university pageant event"
+    },
+    {
+      "setting_key": "institution_name",
+      "setting_value": "University of the Assumption",
+      "description": "Host institution name"
+    },
+    {
+      "setting_key": "tagline",
+      "setting_value": "Elegance · Confidence · Excellence",
+      "description": "Official pageant motto"
+    },
+    {
+      "setting_key": "tie_break_strategy",
+      "setting_value": "criterion_priority",
+      "description": "Automatic tie-breaking rule: highest-weighted criteria descending"
+    },
+    {
+      "setting_key": "venue",
+      "setting_value": "University of the Assumption Gymnasium",
+      "description": "Coronation Night venue"
+    },
+    {
+      "setting_key": "event_datetime",
+      "setting_value": "January 21, 2027 at 6:00 PM",
+      "description": "Coronation Night date and time"
+    }
+  ]
+}
